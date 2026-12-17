@@ -1,0 +1,158 @@
+{
+  "id": "topic-3-4",
+  "title": "3.4. Обработка данных",
+  "topic": "Раздел 3. Цифровые данные",
+  "order": 10,
+  "questions": [
+    {
+      "id": "q-1471",
+      "prompt": "Распределите виды прикладного программного обеспечения по соответствующим типам:",
+      "type": "matching",
+      "choices": [
+        {
+          "id": "1",
+          "label": "Прикладное ПО общего назначения"
+        },
+        {
+          "id": "2",
+          "label": "Прикладное ПО специального назначения"
+        }
+      ],
+      "pairs": [
+        {
+          "label": "Издательская система",
+          "correct": "2"
+        },
+        {
+          "label": "Система автоматизированного проектирования",
+          "correct": "2"
+        },
+        {
+          "label": "СУБД",
+          "correct": "1"
+        },
+        {
+          "label": "Табличный процессор",
+          "correct": "1"
+        },
+        {
+          "label": "Текстовый процессор",
+          "correct": "1"
+        },
+        {
+          "label": "Текстовый редактор",
+          "correct": "1"
+        },
+        {
+          "label": "Экспертная система",
+          "correct": "2"
+        },
+        {
+          "label": "Электронный словарь",
+          "correct": "2"
+        }
+      ]
+    },
+    {
+      "id": "q-1483",
+      "prompt": "Microsoft Access – это…",
+      "type": "single",
+      "options": [
+        {
+          "id": "1",
+          "label": "органайзер"
+        },
+        {
+          "id": "2",
+          "label": "база данных"
+        },
+        {
+          "id": "3",
+          "label": "система управления базами данных"
+        },
+        {
+          "id": "4",
+          "label": "табличный процессор"
+        }
+      ],
+      "correct": "3"
+    },
+    {
+      "id": "q-1489",
+      "prompt": "Выберите верное утверждение",
+      "alternatives": [
+        "4"
+      ],
+      "explanation": "В документе выделен вариант о PowerPoint. Утверждение о Microsoft Word также верно.",
+      "type": "single",
+      "options": [
+        {
+          "id": "1",
+          "label": "Microsoft Excel – программа для работы с базами данных"
+        },
+        {
+          "id": "2",
+          "label": "Microsoft PowerPoint – приложение для создания и просмотра мультимедийных презентаций"
+        },
+        {
+          "id": "3",
+          "label": "Microsoft Outlook – программа для создания быстрых заметок"
+        },
+        {
+          "id": "4",
+          "label": "Microsoft Word – текстовый редактор"
+        }
+      ],
+      "correct": "2"
+    },
+    {
+      "id": "q-1495",
+      "prompt": "Установите соответствие офисных пакетов их составляющими",
+      "type": "matching",
+      "choices": [
+        {
+          "id": "1",
+          "label": "Microsoft Office"
+        },
+        {
+          "id": "2",
+          "label": "LibreOffice"
+        }
+      ],
+      "pairs": [
+        {
+          "label": "Access",
+          "correct": "1"
+        },
+        {
+          "label": "Base",
+          "correct": "2"
+        },
+        {
+          "label": "Calc",
+          "correct": "2"
+        },
+        {
+          "label": "Excel",
+          "correct": "1"
+        },
+        {
+          "label": "Impress",
+          "correct": "2"
+        },
+        {
+          "label": "PowerPoint",
+          "correct": "1"
+        },
+        {
+          "label": "Word",
+          "correct": "1"
+        },
+        {
+          "label": "Writer",
+          "correct": "2"
+        }
+      ]
+    }
+  ]
+}
