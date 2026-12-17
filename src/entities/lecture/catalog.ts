@@ -1,1 +1,1 @@
-export { lectures } from './api/catalog.ts'
+export { lectureGroups, lectures } from './api/catalog.ts'

@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { correctAnswer, isCorrect } from '#entities/lecture'
+import { correctAnswer, isCorrect, sectionHistoryKey, sectionQuestions } from '#entities/lecture'
+import { groupLectures } from '../src/entities/lecture/model/sections.ts'
 import { readHistory, saveAttempt, summarizeAttempts } from '#entities/attempt'
 import { shuffle } from '#shared/lib/shuffle'
 import { buildExam, canBuildExam, examGrade, examRules } from '../src/features/take-quiz/model/exam.ts'
@@ -117,6 +118,20 @@ test('training limits questions and can shuffle options independently', () => {
   assert.equal(question.id, single.id)
   assert.equal(correctAnswer(question), correctAnswer(single))
   assert.equal(prepare(sampleQuestions, false, false, 1).length, 1)
+})
+
+test('section training includes only its topics and keeps repeated local question IDs distinct', () => {
+  const groups = groupLectures(lectures)
+  assert.deepEqual(groups.map(group => group.id), ['1', '2', '3', '4', '5'])
+  const section = groups[0]
+  assert.deepEqual(section.lectures.map(topic => topic.id), ['topic-1-1', 'topic-1-2'])
+  assert.equal(sectionQuestions(section.lectures).length,
+    section.lectures[0].questions.length + section.lectures[1].questions.length)
+
+  const bank = sectionQuestions(section.lectures.map(topic => ({ ...topic, questions: [single] })))
+  assert.deepEqual(bank.map(question => question.id), ['topic-1-1/' + single.id, 'topic-1-2/' + single.id])
+  assert.deepEqual(summarize(bank, [single.correct, null], 'study').missed, [bank[1].id])
+  assert.equal(sectionHistoryKey(section.id), 'section:1')
 })
 
 test('common exam draws 60 unique questions across all thirteen topics', () => {

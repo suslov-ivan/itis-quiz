@@ -11,18 +11,19 @@ import { QuizResult } from './QuizResult.tsx'
 import { QuizSetup } from './QuizSetup.tsx'
 import styles from './TakeQuiz.module.scss'
 
-type Props = { lecture: Lecture; lectures?: never } | { lecture?: never; lectures: Lecture[] }
+type TrainingBank = Pick<Lecture, 'id' | 'questions'>
+type Props = { bank: TrainingBank; lectures?: never } | { bank?: never; lectures: Lecture[] }
 
-export function TakeQuiz({ lecture, lectures }: Props) {
+export function TakeQuiz({ bank, lectures }: Props) {
   const { t } = useI18n()
-  const exam = !lecture
-  const session = useQuizSession(lecture?.id ?? examHistoryKey, exam ? 'exam' : 'study')
+  const exam = !bank
+  const session = useQuizSession(bank?.id ?? examHistoryKey, exam ? 'exam' : 'study')
   const heading = useRef<HTMLHeadingElement>(null)
   const { run, result } = session
   const position = run?.index
   useEffect(() => { heading.current?.focus() }, [position, result])
 
-  const questions = lecture?.questions ?? []
+  const questions = bank?.questions ?? []
   const availableTypes = [...new Set(questions.map(question => question.type))]
   const [selectedTypes, setSelectedTypes] = useState(availableTypes)
   const [requestedCount, setRequestedCount] = useState(0)

@@ -47,6 +47,22 @@
 .lectureCard:hover { border-color: var(--border-strong); background: var(--surface-hover); }
 .lectureCard h3 { margin: 0; font-size: 1.19rem; letter-spacing: -.02em; }
 .section { margin-top: 2rem; }
+.sectionHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem 1rem;
+}
+.sectionLink {
+  padding: .45rem .75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: .55rem;
+  background: var(--surface);
+  font-weight: 650;
+  text-decoration: none;
+}
+.sectionLink:hover { border-color: var(--accent); background: var(--surface-hover); }
 .section h2 { margin: 0; font-size: 1.28rem; }
 .footer {
   display: flex;

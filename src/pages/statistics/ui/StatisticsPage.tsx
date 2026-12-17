@@ -1,19 +1,39 @@
 import { Link } from 'react-router-dom'
 import { readHistory, summarizeAttempts } from '#entities/attempt'
-import { lectures } from '#entities/lecture/catalog'
+import { sectionHistoryKey } from '#entities/lecture'
+import { lectureGroups, lectures } from '#entities/lecture/catalog'
 import { examGrade, examHistoryKey, examRules } from '#features/take-quiz'
 import { useI18n } from '#shared/i18n'
-import { examPath, homePath, lecturePath } from '#shared/routes'
+import { examPath, homePath, lecturePath, sectionPath } from '#shared/routes'
 import pageStyles from '#shared/ui/page.module.scss'
 import styles from './StatisticsPage.module.scss'
 
 export function StatisticsPage() {
   const { locale, t, number, percent } = useI18n()
-  const lectureHistories = lectures.map(lecture => ({ lecture, attempts: readHistory(lecture.id) }))
+  const topicEntries = lectures.map(lecture => {
+    const english = locale === 'en' && lecture.english
+    return {
+      href: lecturePath(lecture.id),
+      title: english ? english.title : lecture.title,
+      lang: english ? 'en' : 'ru',
+      attempts: readHistory(lecture.id),
+    }
+  })
+  const sectionEntries = lectureGroups.flatMap(({ id, title }) => id ? [{
+    href: sectionPath(id), title, lang: 'ru', attempts: readHistory(sectionHistoryKey(id)),
+  }] : [])
+  const trainingGroups = [
+    { title: t('sectionProgress'), empty: t('noSectionAttempts'), entries: sectionEntries },
+    { title: t('lectureProgress'), empty: t('noLectureAttempts'), entries: topicEntries },
+  ]
   const examAttempts = readHistory(examHistoryKey)
     .filter(attempt => attempt.mode === 'exam' && attempt.total === examRules.questions)
   const exam = summarizeAttempts(examAttempts)
-  const overall = summarizeAttempts([...lectureHistories.flatMap(item => item.attempts), ...examAttempts])
+  const overall = summarizeAttempts([
+    ...topicEntries.flatMap(item => item.attempts),
+    ...sectionEntries.flatMap(item => item.attempts),
+    ...examAttempts,
+  ])
   const passed = examAttempts.filter(attempt => examGrade(attempt.score).passed).length
   const examPoints = (score: number) => t('examPoints', { score: examGrade(score).points, max: examRules.maxScore })
 
@@ -44,15 +64,14 @@ export function StatisticsPage() {
         </dl> : <p>{t('noExamAttempts')}</p>}
         <p><Link to={examPath}>{t('goToExam')}</Link></p>
       </section>
-      <section className={styles.lectures}>
-        <h2>{t('lectureProgress')}</h2>
+      {trainingGroups.filter(group => group.entries.length).map(group => <section className={styles.lectures} key={group.title}>
+        <h2>{group.title}</h2>
         <ul className={styles.lectureList}>
-          {lectureHistories.map(({ lecture, attempts }) => {
+          {group.entries.map(({ href, title, lang, attempts }) => {
             const summary = summarizeAttempts(attempts)
-            const labels = locale === 'en' ? lecture.english : undefined
             const bestRatio = summary.best && summary.best.score / summary.best.total
-            return <li className={styles.panel} key={lecture.id}>
-              <h3><Link to={lecturePath(lecture.id)} lang={labels ? 'en' : 'ru'}>{labels?.title ?? lecture.title}</Link></h3>
+            return <li className={styles.panel} key={href}>
+              <h3><Link to={href} lang={lang}>{title}</Link></h3>
               {summary.latest && bestRatio !== undefined ? <>
                 <dl className={styles.details}>
                   <div><dt>{t('attemptCount')}</dt><dd>{number(summary.count)}</dd></div>
@@ -60,11 +79,11 @@ export function StatisticsPage() {
                   <div><dt>{t('bestResult')}</dt><dd>{percent(bestRatio)}</dd></div>
                 </dl>
                 <meter className={styles.meter} min={0} max={1} value={bestRatio} aria-label={t('bestResult')} />
-              </> : <p>{t('noLectureAttempts')}</p>}
+              </> : <p>{group.empty}</p>}
             </li>
           })}
         </ul>
-      </section>
+      </section>)}
     </>}
   </>
 }

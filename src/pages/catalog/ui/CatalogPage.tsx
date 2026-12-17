@@ -1,20 +1,13 @@
 import { useI18n } from '#shared/i18n'
 import { Link } from 'react-router-dom'
 import { readHistory } from '#entities/attempt'
-import { lectures } from '#entities/lecture/catalog'
-import { examPath, lecturePath } from '#shared/routes'
+import { lectureGroups } from '#entities/lecture/catalog'
+import { examPath, lecturePath, sectionPath } from '#shared/routes'
 import pageStyles from '#shared/ui/page.module.scss'
 import styles from './CatalogPage.module.scss'
 
 export function CatalogPage() {
   const { locale, t, number, questionCount } = useI18n()
-  const sections = new Map<string, typeof lectures>()
-  for (const lecture of lectures) {
-    const section = lecture.topic ?? ''
-    const topics = sections.get(section)
-    if (topics) topics.push(lecture)
-    else sections.set(section, [lecture])
-  }
   return <>
     <div className={pageStyles.intro}>
       <h1>{t('semester')}</h1>
@@ -25,8 +18,12 @@ export function CatalogPage() {
       <div><h2>{t('examTitle')}</h2><p>{t('examDescription')}</p></div>
       <span className={styles.examArrow} aria-hidden="true">↗</span>
     </Link>
-    {[...sections].map(([section, topics]) => <section key={section} className={styles.section}>
-      {section && <h2 lang="ru">{section}</h2>}
+    {lectureGroups.map(({ id, title, lectures: topics }) => <section key={id ?? title} className={styles.section}>
+      {title && <div className={styles.sectionHeader}>
+        <h2 lang="ru">{title}</h2>
+        {id && <Link className={styles.sectionLink} to={sectionPath(id)}
+          aria-label={t('sectionQuizFor', { title })}>{t('sectionQuiz')}</Link>}
+      </div>}
       <ul className={styles.catalog}>
         {topics.map(lecture => {
           const [last] = readHistory(lecture.id)

@@ -4,8 +4,9 @@ import { CatalogPage } from '#pages/catalog'
 import { ExamPage } from '#pages/exam'
 import { LecturePage } from '#pages/lecture'
 import { NotFoundPage } from '#pages/not-found'
+import { SectionPage } from '#pages/section'
 import { StatisticsPage } from '#pages/statistics'
-import { examPath, homePath, lectureRoute, statisticsPath } from '#shared/routes'
+import { examPath, homePath, lectureRoute, sectionRoute, statisticsPath } from '#shared/routes'
 import styles from './App.module.scss'
 
 export function App() {
@@ -33,6 +34,7 @@ export function App() {
         <Route path={homePath} element={<CatalogPage />} />
         <Route path={statisticsPath} element={<StatisticsPage />} />
         <Route path={examPath} element={<ExamPage />} />
+        <Route path={sectionRoute} element={<SectionPage notFound={<NotFoundPage />} />} />
         <Route path={lectureRoute} element={<LecturePage notFound={<NotFoundPage />} />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>

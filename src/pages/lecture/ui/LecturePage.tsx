@@ -22,6 +22,6 @@ export function LecturePage({ notFound }: { notFound: ReactNode }) {
       {labels.topic && <p lang={labelLanguage}>{labels.topic}</p>}
       <p>{questionCount(lecture.questions.length)}</p>
     </div>
-    <TakeQuiz key={lecture.id} lecture={lecture} />
+    <TakeQuiz key={lecture.id} bank={lecture} />
   </div>
 }
