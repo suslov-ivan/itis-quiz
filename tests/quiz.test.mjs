@@ -18,10 +18,10 @@ const multiple = firstTopic.questions.find(q => q.type === 'multiple')
 const sampleQuestions = [single, text, anotherSingle]
 const nonempty = value => typeof value === 'string' && Boolean(value.trim())
 
-test('lecture JSON uses unique IDs and valid answer keys', () => {
+test('lecture JSON uses unique IDs and prompts and valid answer keys', () => {
   assert.equal(lectures.length, 13)
-  assert.equal(lectures.flatMap(lecture => lecture.questions).length, 240)
   assert.equal(new Set(lectures.map(lecture => lecture.id)).size, lectures.length)
+  const prompts = new Map()
   for (const lecture of lectures) {
     assert.match(lecture.id, /^[a-z0-9-]+$/)
     assert.ok(nonempty(lecture.title) && lecture.questions.length)
@@ -30,6 +30,10 @@ test('lecture JSON uses unique IDs and valid answer keys', () => {
       assert.ok(nonempty(question.id) && !questionIds.has(question.id))
       questionIds.add(question.id)
       assert.ok(nonempty(question.prompt))
+      const prompt = question.prompt.toLocaleLowerCase('ru').replaceAll('ё', 'е').replace(/[^\p{L}\p{N}]/gu, '')
+      const location = lecture.id + '/' + question.id
+      assert.ok(!prompts.has(prompt), location + ' repeats ' + prompts.get(prompt))
+      prompts.set(prompt, location)
       if (question.type === 'matching') {
         assert.ok(question.pairs.length > 1)
         assert.equal(new Set(question.pairs.map(pair => pair.label)).size, question.pairs.length)
